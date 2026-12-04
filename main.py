@@ -4,6 +4,13 @@
 Forecast fixed at build time (2026-12-03 ~22:20 WIB) from live prices
 checked while writing: CoinGecko BTC $52,786 (-10.97% 24h), Coinbase
 $52,880.25, Kraken 24h low $50,731.90 / high $59,557.20, open $58,865.90.
+Rework 2026-12-04 ~11:52 WIB (round-end loop step 6c): re-verified live —
+CoinGecko BTC $51,696 (-11.93% 24h), 24h low $50,923 / high $58,681;
+Kraken last $51,745.80, 24h low $50,731.90 / high $58,713.10. The $50.7k
+low has NOT broken (Kraken 24h low unchanged at $50,731.90), so the
+invalidation line still stands and the "low held on retest" claim is
+fresh. Retracement check: $54,300 is 40.4% of the $59,557.20 -> $50,731.90
+drop ($8,825.30), i.e. about two-fifths, not a third.
 Target close: 2026-12-06 (the day after entries close 2026-12-05).
 """
 import os
@@ -11,9 +18,9 @@ import sys
 
 FORECAST = (
     "Bitcoin closes Dec 6 at $54,300. After the -11% flush to $50,732, "
-    "an oversold bounce retraces about a third of the $59.5k to $50.7k drop "
-    "and stalls under broken $57k support. Wrong if the $50.7k low breaks: "
-    "then $48k opens instead."
+    "the low held on retest and an oversold bounce retraces about two-fifths "
+    "of the $59.5k to $50.7k drop, stalling under broken $57k support. "
+    "Wrong if the $50.7k low breaks: then $48k opens instead."
 )
 
 
