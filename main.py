@@ -8,24 +8,26 @@ Rework 2026-12-04 ~11:52 WIB (round-end loop step 6c): re-verified live —
 CoinGecko BTC $51,696 (-11.93% 24h), 24h low $50,923 / high $58,681;
 Kraken last $51,745.80, 24h low $50,731.90 / high $58,713.10. The $50.7k
 low had NOT broken then, so the $54,300 call stood.
-Rework 2026-12-05 ~03:52 WIB (round-end loop step 6c, round 2): the
-invalidation line TRIGGERED — CoinGecko BTC $48,363 (-7.55% 24h);
-Kraken last $48,325.80, 24h low $47,419 / high $53,518.30, open $52,760.70.
-The $50.7k low broke decisively and price now sits ~$48.3k, so the
-$54,300 call (+12.6% above spot) is dead. New call: bounce off the
-$47,419 low retraces about a quarter of the $53,518.30 -> $47,419 slide
-($6,099.30): 47,419 + 0.25 x 6,099.30 = $48,943.83, rounded to $48,950
-(25.1% retracement), stalling under broken $50.7k support.
-Target close: 2026-12-06 (the day after entries close 2026-12-05).
+Rework 2026-12-05 ~19:54 WIB (round-end loop step 6c, round 3 FINAL): the
+invalidation line TRIGGERED AGAIN — CoinGecko BTC $42,001 (-19.18% 24h);
+Kraken last $41,654.80, 24h low $41,416.30 / high $52,618.40, open
+$45,432.70; Coinbase $41,824.57. The $47,419 low BROKE decisively and
+even the entry's own $45k fallback level broke. Price sits ~$41.7-42.0k,
+so the $48,950 call (+16.5% above spot) is dead. New call: bounce off
+the $41,416.30 low (hit in the 19:00 WIB hour, closed $41,577.50, last
+$41,654.80 — low held) retraces about half of today's $45,432.70 ->
+$41,416.30 slide ($4,016.40): 41,416.30 + 0.5 x 4,016.40 = $43,424.50,
+rounded to $43,400 (49.4% retracement), stalling under broken $45.4k
+resistance. Target close: 2026-12-06 (the day after entries close 2026-12-05).
 """
 import os
 import sys
 
 FORECAST = (
-    "Bitcoin closes Dec 6 at $48,950. After the -7.6% flush to $47,419, "
-    "the low held on retest and an oversold bounce retraces about a quarter "
-    "of the $53.5k to $47.4k slide, stalling under broken $50.7k support. "
-    "Wrong if the $47.4k low breaks: then $45k opens instead."
+    "Bitcoin closes Dec 6 at $43,400. After the -19% crash to $41,416, "
+    "the low held and an oversold bounce retraces about half of today's "
+    "$45.4k to $41.4k slide, stalling under broken $45.4k resistance. "
+    "Wrong if the $41.4k low breaks: then $39k opens instead."
 )
 
 
@@ -39,7 +41,7 @@ def main() -> int:
         return 1
     # Fail loudly instead of writing a malformed entry: the forecast must
     # name a definite USD price and the stated close date.
-    if "$48,950" not in text or "Dec 6" not in text:
+    if "$43,400" not in text or "Dec 6" not in text:
         print("forecast lost its price or close date", file=sys.stderr)
         return 1
     with open(os.path.join(out_dir, "entry.txt"), "w",
